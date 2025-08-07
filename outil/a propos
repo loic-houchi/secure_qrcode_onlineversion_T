@@ -1,0 +1,219 @@
+               
+
+               salut a tous les membres 
+               bien lire le texte ci dessous avant de commencer quoi que ce soir
+
+               voila comme vous pouvez le constater sa c est notre projet c est a dire le noyau ,rien n est encore coder
+               mais pour allez vite jai placer certains dossier et fichier pour ne pas pedre de temps 
+
+               explication des different dossier et fichier
+               
+               * app.php : ce fichier c est notre noyau sur lequel on viendra coller les autres partie du projet
+                sans avoir d erreur et la modification d un fichier n affectera point le code
+
+               * index.php : fichier de la page de connexion avec le username et le password pour allez dans app.php
+
+                * package.php : vous pouvez jeter un coup d oeil sans le modifier ,ici sa nous permet d afficher les message de bienvenu 
+                user ajouter ,modifier ... avec succes ,
+
+                * service.php : ce fichier est tres important ,il nous permet de lier le backend et le frontent donc a manipuler avec prudence 
+                 
+                 voila passons maintenant au dossier
+                  
+                  * vue :ce dossier va contenir le frontend c est a dire tous ce que le user vera a l ecran sera coder dans ce dossier
+
+                  * model :va contenir tout nos classe et leur methode egalement la base de donner ,c est moi qui va m occuper de cette partir 
+                  c est deja le backend ,et peut etre je donnerai une autre partir a quelqu un
+                  
+                  * controller : ce dossier recupera les informations saisir de la vue et l envoyer au service.php
+                   qui a son tour envera au model qui va mettre en base de donner
+
+                   * css : dossier qui va contenir uniquement quatre fichier css un fichier pour la page de connexion et un pour
+                    l application et deux autre qui sont deja dedans ne pas ouvrir sa ,laissez comme vous avez vue
+
+                    * fpdf :egalement ceci va nous permettre de generer les pdf ,etc ne par toucher 
+
+                    * fonts :ici ce sont les icons qui sont appeler en local ,ne pas tucher egalement
+
+                     * outil : sa contient la base de donner et le fichier d a propos
+
+
+                     etape a suivre pour etre au pas :
+
+                     1- ouvrir le fichier sir.sql copier le contenu et allez coller dans xammp ou wamp sans rien changer 
+                     lorsque vous etes dedans ,vous cliquer sur nouvelle base de donner ensuite vous cliquer sur SQL avant de coller tpus sa
+                     2- ensuite vos partir serons donner dans le groupe en fonction de vos competence
+
+                     j allais oublier  . au cas ou lorsque vous coller la base de donner s il ya des erreur ,vous entre dans le fichier sir.sql
+                     vous allez supprimer la ligne suivante :
+                     drop database if exist sir;
+                     create database if not exists sir;
+                     use sir;
+
+                     et vous reecrivez directement tous sa dans sql sa vas marche
+
+
+
+
+
+.sidebar {
+    height: 100vh; /* Hauteur de la sidebar */
+    position: fixed; /* Fixe la sidebar */
+    top: 0;
+    left: -250px; /* Masquer la sidebar par défaut */
+    width: 250px; /* Largeur de la sidebar */
+    /* background-color: #003366; Couleur de fond de la sidebar */
+    color: white;
+    padding-top: 20px;
+    background-color: #003366; /* Couleur de fond de la sidebar */
+    transition: left 0.3s; /* Animation lors de l'ouverture/fermeture */
+}
+
+.sidebar.open {
+    left: 0; /* Affiche la sidebar */
+}
+
+.sidebar a {
+    display: flex; /* Utilise flexbox pour aligner les icônes et le texte */
+    align-items: center; /* Centre verticalement le texte avec l'icône */
+    padding: 10px 15px; /* Espacement autour de chaque option */
+    text-decoration: none; /* Supprime le soulignement */
+    color: #fff; /* Couleur du texte */
+    transition: background-color 0.3s; /* Animation pour le survol */
+}
+
+.sidebar a:hover {
+    background-color: #0056b3; /* Couleur au survol */
+}
+
+.sidebar a i {
+    font-size: 1.5em; /* Agrandit l'icône */
+    margin-right: 10px; /* Espace entre l'icône et le texte */
+}
+
+.sidebar a:not(:last-child) {
+    margin-bottom: 10px; /* Espace entre les options */
+}
+
+.sidebar a:last-child {
+    margin-top: 20px; /* Espace supplémentaire avant "Deconnexion" */
+}
+
+
+.sidebar {
+    width: 250px; /* Largeur de la sidebar */
+    position: fixed;
+    left: -250px; /* Pour cacher la sidebar par défaut */
+    transition: left 0.3s ease;
+}
+.sidebar.open {
+    left: 0; /* Affiche la sidebar */
+}
+
+
+
+
+
+
+
+
+body {
+    background-color: #f8f9fa;
+}
+.navbar {
+    background-color: #003366; /* Couleur de la barre de navigation */
+    transition: margin-left 0.3s; /* Animation pour la barre de navigation */
+}
+.navbar.shift {
+    margin-left: 250px; /* Espace pour la sidebar quand ouverte */
+}
+.navbar-brand img {
+    max-height: 40px;
+}
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url('../image/logo.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    color: white;
+    height: 919px;
+    text-align: center;
+}
+.header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+.header p {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+.btn-light {
+    background-color: #ffffff;
+    color: #003366;
+    border: none;
+}
+
+
+.content {
+    margin-left: 0; /* Espace pour la sidebar */
+    padding: 20px;
+    transition: margin-left 0.3s; /* Animation pour le contenu */
+}
+.content.shift {
+    margin-left: 260px; /* Espace pour la sidebar quand ouverte */
+}
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 10px;
+    z-index: 1000;
+    transition: left 0.3s; /* Animation pour le bouton toggle */
+}
+.toggle-btn.shift {
+    left: 260px; /* Déplace le bouton quand la sidebar est ouverte */
+}
+
+.table-container {
+    margin: 20px;
+}
+
+.shift {
+    margin-left: 250px; /* Ajustez cette valeur en fonction de la largeur de votre sidebar */
+}
+
+.navbar-brand img {
+    margin-right:100; /* Ajustez cette valeur selon vos besoins */
+}
+
+
+form {
+    max-width: 400px;
+    margin: auto;
+}
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #218838;
+}

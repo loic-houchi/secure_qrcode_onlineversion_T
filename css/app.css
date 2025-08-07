@@ -1,0 +1,127 @@
+
+body {
+    background-color: #f8f9fa;
+}
+.navbar {
+    background-color: #003366; /* Couleur de la barre de navigation */
+    transition: 0.3s; /* Animation pour la barre de navigation */
+}
+.navbar.shift {
+    margin-left: 250px; /* Espace pour la sidebar quand ouverte */
+}
+.navbar-brand img {
+    max-height: 40px;
+}
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url('../image/logo.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    color: white;
+    height: 919px;
+    margin-left: 50%;
+    text-align: center;
+}
+.header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+.header p {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+.btn-light {
+    background-color: #ffffff;
+    color: #003366;
+    border: none;
+}
+.sidebar {
+    height: 100vh; /* Hauteur de la sidebar */
+    position: relative; /* Fixe la sidebar */
+    top: 0;
+    left: -250px; /* Masquer la sidebar par défaut */
+    width: 250px; /* Largeur de la sidebar */
+    background-color: #003366; /* Couleur de fond de la sidebar */
+    color: white;
+    padding-top: 20px;
+    transition: left 0.3s; /* Animation lors de l'ouverture/fermeture */
+}
+
+.sidebar.open {
+    left: 0; /* Affiche la sidebar */
+}
+
+.sidebar a {
+    display: flex; /* Utilise flexbox pour aligner les icônes et le texte */
+    align-items: center; /* Centre verticalement le texte avec l'icône */
+    padding: 10px 15px; /* Espacement autour de chaque option */
+    text-decoration: none; /* Supprime le soulignement */
+    color: #fff; /* Couleur du texte */
+    transition: background-color 0.3s; /* Animation pour le survol */
+}
+
+.sidebar a:hover {
+    background-color: #0056b3; /* Couleur au survol */
+}
+
+.sidebar a i {
+    font-size: 1.5em; /* Agrandit l'icône */
+    margin-right: 10px; /* Espace entre l'icône et le texte */
+}
+
+.sidebar a:not(:last-child) {
+    margin-bottom: 10px; /* Espace entre les options */
+}
+
+.sidebar a:last-child {
+    margin-top: 20px; /* Espace supplémentaire avant "Deconnexion" */
+}
+.content {
+    margin-left: 0; /* Espace pour la sidebar */
+    padding: 20px;
+    transition: 0.3s; /* Animation pour le contenu */
+}
+.content.shift {
+    margin-left: 260px; /* Espace pour la sidebar quand ouverte */
+}
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 10px;
+    z-index: 1000;
+    transition: left 0.3s; /* Animation pour le bouton toggle */
+}
+.toggle-btn.shift {
+    left: 62px; /* Déplace le bouton quand la sidebar est ouverte */
+}
+
+.table-container {
+    margin: 20px;
+}
+
+.shift {
+    margin-left: 100px; /* Ajustez cette valeur en fonction de la largeur de votre sidebar */
+}
+.sidebar {
+    width: 250px; /* Largeur de la sidebar */
+    position: fixed;
+    left: -250px; /* Pour cacher la sidebar par défaut */
+    transition: left 0.3s ease;
+}
+.sidebar.open {
+    left: 0; /* Affiche la sidebar */
+}
+
+.navbar-brand img {
+    margin-left:10px; /* Ajustez cette valeur selon vos besoins */
+}
+
+
+
+/*carte etudiant */
+
